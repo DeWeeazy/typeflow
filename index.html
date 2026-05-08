@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero card">
+      <div>
+        <h1>⚡ Type<span>Flow</span></h1>
+        <p>Moderns ātrrakstīšanas trenažieris</p>
+      </div>
+      <button id="settingsBtn" class="ghost">⚙ Settings</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat card"><small>Laiks</small><strong id="timer">30</strong></div>
+      <div class="stat card"><small>WPM</small><strong id="wpm">0</strong></div>
+      <div class="stat card"><small>Precizitāte</small><strong id="accuracy">100%</strong></div>
+      <div class="stat card"><small>Kļūdas</small><strong id="errors">0</strong></div>
+    </section>
+
+    <main class="layout">
+      <section class="typing card">
+        <div class="section-title">
+          <h2>Typing Test</h2>
+          <p id="status">Spied Start, lai sāktu.</p>
+        </div>
+
+        <div id="textDisplay" class="text-display"></div>
+        <textarea id="typingInput" placeholder="Raksti šeit..." disabled autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+
+        <div class="controls">
+          <button id="startBtn" class="primary">▶ Start</button>
+          <button id="pauseBtn">⏸ Pause</button>
+          <button id="resumeBtn">▶ Resume</button>
+          <button id="restartBtn">↻ Restart</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section id="settings" class="card panel">
+          <h3>Settings</h3>
+          <label for="language">Valoda</label>
+          <select id="language">
+            <option value="lv">Latviešu</option>
+            <option value="en">English</option>
+          </select>
+
+          <label>Laika režīms</label>
+          <div class="time-options">
+            <button class="time-btn active" data-time="30">30s</button>
+            <button class="time-btn" data-time="60">60s</button>
+            <button class="time-btn" data-time="120">120s</button>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <h3>🏆 Leaderboard</h3>
+          <ol id="leaderboardList">
+            <li><span>SpeedDemon</span><b>132 WPM</b></li>
+            <li><span>KeyWizard</span><b>118 WPM</b></li>
+            <li><span>TypeMaster</span><b>98 WPM</b></li>
+            <li><span>QuickFingers</span><b>95 WPM</b></li>
+            <li><span>WordNinja</span><b>89 WPM</b></li>
+          </ol>
+        </section>
+
+        <section class="card panel">
+          <h3>Labākais rezultāts</h3>
+          <p>WPM: <b id="bestWpm">0</b></p>
+          <p>Precizitāte: <b id="bestAccuracy">0%</b></p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
